@@ -1,0 +1,26 @@
+name: Android uygulaması
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle
+        id: derle
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p sonuc
+          (ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"; ls -d "$ANDROID_HOME"/platforms/android-36* >/dev/null 2>&1 || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"; bash android/derle.sh) 2>&1 | tee sonuc/gunluk.txt
+      - name: Sonucu derleme dalına koy
+        run: |
+          cp android/cikti/ROTA-imzasiz.apk android/cikti/bilgi.txt android/cikti/apksigner.jar sonuc/ || true
+          echo "${{ steps.derle.outcome }} ${{ github.sha }}" > sonuc/durum.txt
+          cd sonuc && git init -q -b derleme && git add -A && git -c user.name=derleyici -c user.email=derleyici@users.noreply.github.com commit -qm "derleme ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" derleme
