@@ -1,6 +1,6 @@
 {
  "id": "/rota-gezi-rehberi/harita/",
- "name": "ROTA gezi rehberi",
+ "name": "ROTA",
  "short_name": "ROTA",
  "description": "Bütçene, gününe ve vizene göre gezi rotaları; haritada gün gün plan, fotoğraflar ve döviz çevirici.",
  "lang": "tr",
@@ -8,8 +8,8 @@
  "start_url": "./?app=1",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0a2a4d",
- "theme_color": "#0a2a4d",
+ "background_color": "#0e3a63",
+ "theme_color": "#0e3a63",
  "categories": [
   "travel",
   "navigation"
