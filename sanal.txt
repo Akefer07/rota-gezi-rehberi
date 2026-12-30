@@ -1,0 +1,565 @@
++ mkdir -p /tmp/g
++ xcrun simctl list runtimes
++ grep iOS
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+++ xcrun simctl list devices available
+++ grep -E 'iPhone 16e|iPhone 1[4-7] \(|iPhone 1[4-7]e'
+++ head -1
+++ grep -oE '[0-9A-F-]{36}'
++ ID=1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E
++ xcrun simctl list devices available
++ grep 1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E
+    iPhone 16e (1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E) (Shutdown) 
++ python3 -m http.server 8000
++ W=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips
++ V=(X UIWebClipStatusBarStyleBlackTranslucent UIStatusBarStyleBlackTranslucent black-translucent BlackTranslucent)
+++ xcrun simctl list runtimes -j
+++ python3 -c 'import json,sys;print([r['\''runtimeRoot'\''] for r in json.load(sys.stdin)['\''runtimes'\''] if '\''iOS'\'' in r['\''name'\'']][-1])'
++ R='/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot'
++ echo 'KOK /Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot'
+KOK /Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot
++ find '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework' '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Web.app' '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/UIKit.framework' '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WebUI.framework' -type f -size +20k
++ head -60
++ read f
++ sort -u
++ head -150
++ find '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot' /Users/runner/Library/Developer/CoreSimulator/Caches /Library/Developer/CoreSimulator/Caches -name 'dyld_sim_shared_cache*'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/de.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/BoundingPathData.bundle/BoundingPathData'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/BoundingPathData.bundle/Assets.car'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ur.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/he.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/en_AU.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ar.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/el.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ja.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/mr.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/200312_ch_FPO-D52-D53-D54.wav'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/en.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/uk.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/es_419.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/gu.lproj/Localizable.strings'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/zh_CN.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/kn.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/pa.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/es.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/sl.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/or.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/da.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/CarPlayArtwork.bundle/CarPlayArtwork'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/CarPlayArtwork.bundle/Assets.car'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/it.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/bg.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/sk.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/kk.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/pt_PT.lproj/Localizable.strings'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ms.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ta.lproj/Localizable.strings'
++ sort -u
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ml.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/sv.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/te.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/cs.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ko.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/TextEffectsCatalog.bundle/TextEffectsCatalog'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/TextEffectsCatalog.bundle/TextEffects.car'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/connect_power-D52-D53-D54.wav'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/no.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/hu.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/zh_HK.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/tr.lproj/Localizable.strings'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/pl.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/zh_TW.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/XPCServices/SecureControlService.xpc/SecureControlService'
++ sort -u
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/XPCServices/com.apple.UIKit.KeyboardManagement.xpc/com.apple.UIKit.KeyboardManagement'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/en_GB.lproj/Localizable.strings'
++ sort -u
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/vi.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/lt.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/ru.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/fr_CA.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/fr.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/fi.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/id.lproj/Localizable.strings'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/nl.lproj/Localizable.strings'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/th.lproj/Localizable.strings'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/Artwork'
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/UIKeyboardContinuousPathIntroductionDark.mov'
++ sort -u
++ head -60
++ sed 's/^/METIN /'
++ read f
++ strings -a '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/Assets.car'
++ sort -u
++ grep -E '^.{0,60}(WebClip.{0,30}StatusBar|StatusBarStyle.{0,30}|black-translucent|BlackTranslucent).{0,40}$'
++ head -60
++ sed 's/^/METIN /'
++ read f
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=11
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000011-1111-4222-8333-444444444411.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000011-1111-4222-8333-444444444411.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000011-1111-4222-8333-444444444411.webclip/icon.png
++ '[' 1 -lt 5 ']'
++ T='<string>UIWebClipStatusBarStyleBlackTranslucent</string>'
++ cat
++ for a in 1 0
++ n=10
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000010-1111-4222-8333-444444444410.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000010-1111-4222-8333-444444444410.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000010-1111-4222-8333-444444444410.webclip/icon.png
++ '[' 1 -lt 5 ']'
++ T='<string>UIWebClipStatusBarStyleBlackTranslucent</string>'
++ cat
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=21
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000021-1111-4222-8333-444444444421.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000021-1111-4222-8333-444444444421.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000021-1111-4222-8333-444444444421.webclip/icon.png
++ '[' 2 -lt 5 ']'
++ T='<string>UIStatusBarStyleBlackTranslucent</string>'
++ cat
++ for a in 1 0
++ n=20
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000020-1111-4222-8333-444444444420.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000020-1111-4222-8333-444444444420.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000020-1111-4222-8333-444444444420.webclip/icon.png
++ '[' 2 -lt 5 ']'
++ T='<string>UIStatusBarStyleBlackTranslucent</string>'
++ cat
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=31
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000031-1111-4222-8333-444444444431.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000031-1111-4222-8333-444444444431.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000031-1111-4222-8333-444444444431.webclip/icon.png
++ '[' 3 -lt 5 ']'
++ T='<string>black-translucent</string>'
++ cat
++ for a in 1 0
++ n=30
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000030-1111-4222-8333-444444444430.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000030-1111-4222-8333-444444444430.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000030-1111-4222-8333-444444444430.webclip/icon.png
++ '[' 3 -lt 5 ']'
++ T='<string>black-translucent</string>'
++ cat
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=41
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000041-1111-4222-8333-444444444441.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000041-1111-4222-8333-444444444441.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000041-1111-4222-8333-444444444441.webclip/icon.png
++ '[' 4 -lt 5 ']'
++ T='<string>BlackTranslucent</string>'
++ cat
++ for a in 1 0
++ n=40
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000040-1111-4222-8333-444444444440.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000040-1111-4222-8333-444444444440.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000040-1111-4222-8333-444444444440.webclip/icon.png
++ '[' 4 -lt 5 ']'
++ T='<string>BlackTranslucent</string>'
++ cat
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=51
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000051-1111-4222-8333-444444444451.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000051-1111-4222-8333-444444444451.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000051-1111-4222-8333-444444444451.webclip/icon.png
++ '[' 5 -lt 5 ']'
++ '[' 5 = 5 ']'
++ T='<integer>2</integer>'
++ cat
++ for a in 1 0
++ n=50
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000050-1111-4222-8333-444444444450.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000050-1111-4222-8333-444444444450.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000050-1111-4222-8333-444444444450.webclip/icon.png
++ '[' 5 -lt 5 ']'
++ '[' 5 = 5 ']'
++ T='<integer>2</integer>'
++ cat
++ for v in 1 2 3 4 5 6
++ for a in 1 0
++ n=61
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000061-1111-4222-8333-444444444461.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000061-1111-4222-8333-444444444461.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000061-1111-4222-8333-444444444461.webclip/icon.png
++ '[' 6 -lt 5 ']'
++ '[' 6 = 5 ']'
++ T='<integer>3</integer>'
++ cat
++ for a in 1 0
++ n=60
++ C=/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000060-1111-4222-8333-444444444460.webclip
++ mkdir -p /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000060-1111-4222-8333-444444444460.webclip
++ cp harita/simge/elma-180.png /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000060-1111-4222-8333-444444444460.webclip/icon.png
++ '[' 6 -lt 5 ']'
++ '[' 6 = 5 ']'
++ T='<integer>3</integer>'
++ cat
++ xcrun simctl boot 1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E
++ xcrun simctl bootstatus 1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E -b
++ tail -1
+
++ brew install xcodegen
++ cd test/ui
++ xcodegen generate
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/test/ui/Dene.xcodeproj
++ xcodebuild build-for-testing -project Dene.xcodeproj -scheme Bos -destination id=1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E -derivedDataPath /tmp/dd
++ tail -4
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/BosUI-Runner.app/PlugIns/BosUI.xctest
+
+** TEST BUILD SUCCEEDED **
+
++ xcrun simctl io 1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E screenshot g/ana.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: g/ana.png
++ cd test/ui
++ perl -e 'alarm 1100; exec @ARGV' xcodebuild test-without-building -project Dene.xcodeproj -scheme Bos -destination id=1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E -derivedDataPath /tmp/dd
++ grep -E 'ROTA|error|passed|failed'
++ cut -c1-1500
++ head -60
+ROTA acildi R11
+ROTA acildi R11
+ROTA acildi R21
+ROTA acildi R31
+ROTA acildi R41
+ROTA acildi R51
+ROTA acildi R61
+ROTA acildi R10
+ROTA acildi R20
+ROTA acildi R30
+ROTA acildi R40
+ROTA acildi R50
+Test Case '-[BosUI.UI testAc]' passed (586.986 seconds).
+Test Suite 'UI' passed at 2026-12-30 19:38:54.674.
+Test Suite 'BosUI.xctest' passed at 2026-12-30 19:38:54.677.
+Test Suite 'All tests' passed at 2026-12-30 19:38:54.678.
++ cp /tmp/g/R10-cek.png /tmp/g/R10.png /tmp/g/R11-cek.png /tmp/g/R11.png /tmp/g/R20-cek.png /tmp/g/R20.png /tmp/g/R21-cek.png /tmp/g/R21.png /tmp/g/R30-cek.png /tmp/g/R30.png /tmp/g/R31-cek.png /tmp/g/R31.png /tmp/g/R40-cek.png /tmp/g/R40.png /tmp/g/R41-cek.png /tmp/g/R41.png /tmp/g/R50-cek.png /tmp/g/R50.png /tmp/g/R51-cek.png /tmp/g/R51.png /tmp/g/R61-cek.png /tmp/g/R61.png g/
++ xcrun simctl io 1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E screenshot g/son.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: g/son.png
++ head -20
++ ls -R /Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips
+00000010-1111-4222-8333-444444444410.webclip
+00000011-1111-4222-8333-444444444411.webclip
+00000020-1111-4222-8333-444444444420.webclip
+00000021-1111-4222-8333-444444444421.webclip
+00000030-1111-4222-8333-444444444430.webclip
+00000031-1111-4222-8333-444444444431.webclip
+00000040-1111-4222-8333-444444444440.webclip
+00000041-1111-4222-8333-444444444441.webclip
+00000050-1111-4222-8333-444444444450.webclip
+00000051-1111-4222-8333-444444444451.webclip
+00000060-1111-4222-8333-444444444460.webclip
+00000061-1111-4222-8333-444444444461.webclip
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/1DAC3B5B-604D-45E4-8EFE-4BD68EF20B1E/data/Library/WebClips/00000010-1111-4222-8333-444444444410.webclip:
+ApplicationManifest
+Cookies
+icon.png
+Info.plist
+Storage
+
+ls: stdout: Undefined error: 0
