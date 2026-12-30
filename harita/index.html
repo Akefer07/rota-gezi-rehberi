@@ -318,6 +318,10 @@ header{background:var(--bg);border:0;padding:0}header>div.ust{max-width:none;mar
 .ks{display:none}#panel :is(h2,h3,p,label){text-shadow:none!important}#panel .gez{order:-1}#panel #ozet .kbas h2{margin-top:2px}[data-is=hgun]{display:none!important}#panel .arama{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0 12px!important}
 #bildir:not(.on){opacity:0;visibility:hidden;transition:transform .35s,opacity .3s,visibility 0s .35s}
 @media(max-width:820px){.uz{display:none}.ks{display:inline}#uctu{top:auto;bottom:calc(var(--ly,50vh) + var(--alt) + 12px);transition:bottom .32s cubic-bezier(.2,.8,.2,1)}}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.sek button{flex:0 0 auto}
+@media(max-width:1180px) and (min-width:821px){.uz{display:none}.ks{display:inline}}
+@media(max-width:820px){.sek button{flex:1 1 0}}
+#bh .maplibregl-ctrl-attrib.maplibregl-compact{max-width:calc(100vw - 40px)}
 </style>
 </head>
 <body>
@@ -2780,7 +2784,7 @@ const BH=(()=>{
   async function ac(){try{L=await M.yukle();}catch{$(".bym").innerHTML='<p class="hnot">Harita açılamadı. İnternetini kontrol edip sayfayı yenile.</p>';return;}
     m=new L.Map({container:$(".bym"),style:M.yalin(),center:[24,41],zoom:3.6,maxPitch:70,attributionControl:{compact:true},locale:{"NavigationControl.ZoomIn":"Yakınlaştır","NavigationControl.ZoomOut":"Uzaklaştır","Popup.Close":"Kapat","AttributionControl.ToggleAttribution":"Kaynaklar"}});
     m.on("style.load",()=>{try{m.setProjection({type:"mercator"})}catch{}katman();});let b=0;m.on("move",()=>{b||=setTimeout(()=>{b=0;kip==="kesfet"?kesfetCiz():diz();},160);});m.on("moveend",()=>kip==="kesfet"?kesfetCiz():diz());m.on("click",()=>{pop?.remove();if(TEL.matches)SAYFA.boy("alt");});
-    m.on("dragstart",()=>{if(TEL.matches&&SAYFA.durum()==="tam")SAYFA.boy("alt");});new ResizeObserver(()=>m.resize()).observe($(".bym"));
+    const kis=()=>k.querySelectorAll(".maplibregl-compact-show").forEach(x=>{x.classList.remove("maplibregl-compact-show");x.removeAttribute("open");});m.once("idle",kis);m.on("style.load",()=>setTimeout(kis,50));setTimeout(kis,900);m.on("dragstart",()=>{if(TEL.matches&&SAYFA.durum()==="tam")SAYFA.boy("alt");});new ResizeObserver(()=>m.resize()).observe($(".bym"));
     M.stil().then(s=>{zemin=true;m.setStyle({...s,projection:{type:"mercator"}},{diff:false});}).catch(()=>{k.classList.add("yalin");});}
   $(".byz").onclick=e=>{const b=e.target.closest("button"),z=b?.dataset.z;if(!z||!m)return;if(z==="1"||z==="-1")m.easeTo({zoom:m.getZoom()+ +z,duration:250});if(z==="s"){son?son():ciz();}
     if(z==="3"){const a=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",a);try{m.setTerrain(a&&m.getSource("dem3")?{source:"dem3",exaggeration:1.35}:null)}catch{}m.easeTo({pitch:a?58:0,bearing:a?-12:0,duration:900});}
