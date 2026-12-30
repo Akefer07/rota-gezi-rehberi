@@ -8,12 +8,12 @@ permissions:
 jobs:
   webkit:
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Dene
         run: |
           mkdir -p g; koy() { rm -rf /tmp/p; cp -r g /tmp/p; (cd /tmp/p && git init -q -b iosdeneme && git add -A && git -c user.name=d -c user.email=d@users.noreply.github.com commit -qm "ios ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iosdeneme); }
           (mkdir -p /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright >/dev/null 2>&1 && npx playwright install webkit >/dev/null 2>&1)
-          NODE_PATH=/tmp/w/node_modules node test/ios.js "$PWD/g" > g/webkit.txt 2>&1 || true; koy
-          bash test/sanal.sh > g/sanal.txt 2>&1 || true; echo bitti > g/bitti.txt; koy
+          bash test/sanal.sh > g/sanal.txt 2>&1 || true; koy
+          NODE_PATH=/tmp/w/node_modules node test/ios.js "$PWD/g" > g/webkit.txt 2>&1 || true; echo bitti > g/bitti.txt; koy
