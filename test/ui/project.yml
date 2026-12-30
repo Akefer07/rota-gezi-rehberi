@@ -1,0 +1,18 @@
+name: Dene
+options: { bundleIdPrefix: io.rota.dene }
+targets:
+  Bos:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Bos.swift]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO } }
+  BosUI:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [UI.swift]
+    dependencies: [{ target: Bos }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO } }
+schemes:
+  Bos: { build: { targets: { Bos: all, BosUI: [test] } }, test: { targets: [BosUI] } }
