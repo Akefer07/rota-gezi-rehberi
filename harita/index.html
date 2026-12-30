@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2312395c%22/%3E%3Cpath d=%22M81.56 40.35A33 33 0 1 1 59.65 18.44%22 fill=%22none%22 stroke=%22%23f3f7fb%22 stroke-width=%2214%22/%3E%3Ccircle cx=%2273.3%22 cy=%2226.7%22 r=%2210%22 fill=%22%23ff9a8f%22/%3E%3C/svg%3E">
 <!--UYG--><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="simge/elma-180.png"><!--/UYG-->
 <meta name="theme-color" content="#0e3a63"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ROTA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.ROTA_SURUM="30-828313b8";/* kurulu uygulama: açılış sayfası atlanır, son plan geri gelir */
+<script>window.ROTA_SURUM="30-2e8be9de";/* kurulu uygulama: açılış sayfası atlanır, son plan geri gelir */
 if(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true){document.documentElement.classList.add("app");if(navigator.standalone===true)document.documentElement.classList.add("ios");if((performance.getEntriesByType("navigation")[0]||{}).type==="reload")document.documentElement.classList.add("girdi");try{const s=JSON.parse(localStorage.getItem("rota-son"));if(s&&(!location.hash||location.hash===s.h)&&/^#[\w=&%.,+-]*$/.test(s.h||"")){window.SON=s;if(s.h)history.replaceState(null,"",s.h);}}catch(e){}}</script>
 <script>try{if(localStorage.getItem("rota-tema")!=="gece")document.documentElement.dataset.t="g"}catch(e){document.documentElement.dataset.t="g"}</script>
 <style>/* Başlık: National Park (milli park tabelalarının oyma harfleri). Yazı: Commissioner (hümanist, açık biçimli). İkisi de SIL OFL. */
@@ -4243,7 +4243,7 @@ const YUK=window.YUK=(()=>{const e=$("#yuk"),s=e.querySelector("#yuky"),y=e.quer
 /* ---------- ikinci tasarım: harita bütün sayfa, sol üstte küçük kart; kart açılınca geniş panel olur. Hesap, veri, PDF, bilgi penceresi ilk siteyle aynı dosyalardan gelir ---------- */
 const TEL=matchMedia("(max-width:820px)"),AZ=matchMedia("(prefers-reduced-motion:reduce)");
 /* harita çözünürlüğü: gözün ayıramadığı fazla piksel telefonda ekran kartını yorar; cihaz yetişemezse kendiliğinden bir basamak daha iner */
-let hprT=matchMedia("(pointer:coarse)").matches?2:2.5;try{hprT=Math.min(hprT,+localStorage.getItem("rota-hpr")||9)}catch{}window.HPR=()=>Math.min(devicePixelRatio||1,hprT);
+let hprT=matchMedia("(pointer:coarse)").matches?2:2.5;try{hprT=Math.min(hprT,+localStorage.getItem("rota-hpr2")||9)}catch{}window.HPR=()=>Math.min(devicePixelRatio||1,hprT);
 const BH=(()=>{
   const DEM="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",ONCE="ist rom par lon bar ams ber vie pra bud ath dub sar bel tif bak kah mrk dxb doh tas sem tok seu bkk sin bal han nyc lis mad cph kap ant izm".split(" ");
   const k=$("#bh"),M=HARITA.ic;let m,L,hazir=false,zemin=false,kip="rota",adim="liste",gun=-1,sehir=null,P_=[],isa=[],rz=[],pop=null,son=null,sira=0,on=null,elle=false;
@@ -4306,8 +4306,10 @@ const BH=(()=>{
     m.on("style.load",()=>{try{m.setProjection({type:"mercator"})}catch{}katman();});/* gece karartması süzgeç değil düz bir örtü: her karede bütün haritayı yeniden işletmez */
     const go=document.createElement("div");go.className="gort";m.getCanvas().after(go);
     /* harita oynarken kare süresini ölç */
-    let kn=0,ks=0,kt=0,oyn=false;const olcK=t=>{if(!oyn)return;if(kt){const d=t-kt;if(d<250){ks+=d;kn++;}}kt=t;requestAnimationFrame(olcK);};
-    m.on("movestart",()=>{if(!oyn){oyn=true;kt=0;requestAnimationFrame(olcK);}k.classList.add("oynuyor");});m.on("moveend",()=>{oyn=false;k.classList.remove("oynuyor");if(kn>50){const o=ks/kn;kn=ks=0;if(o>21&&HPR()>1.25){hprT=Math.max(1.25,HPR()-.35);try{localStorage.setItem("rota-hpr",hprT)}catch{}m.setPixelRatio(HPR());}}});
+    let kn=0,ks=0,kt=0,oyn=false,taban=16.7;
+    /* taban: ekranın kendi kare aralığı (güç tasarrufunda telefon 30 kareye inebilir; bu yavaşlık sayılmaz) */
+    const tabanAl=()=>{if(oyn||document.hidden)return setTimeout(tabanAl,3000);const l=[];let s=0;const f=t=>{if(s)l.push(t-s);s=t;l.length<24?requestAnimationFrame(f):taban=l.sort((a,b)=>a-b)[12];};requestAnimationFrame(f);};setTimeout(tabanAl,6000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(tabanAl,2500);});const olcK=t=>{if(!oyn)return;if(kt){const d=t-kt;if(d<250){ks+=d;kn++;}}kt=t;requestAnimationFrame(olcK);};
+    m.on("movestart",()=>{if(!oyn){oyn=true;kt=0;requestAnimationFrame(olcK);}k.classList.add("oynuyor");});m.on("moveend",()=>{oyn=false;k.classList.remove("oynuyor");if(kn>50){const o=ks/kn;kn=ks=0;if(o>21&&o>taban*1.35&&HPR()>1.25){hprT=Math.max(1.25,HPR()-.35);try{localStorage.setItem("rota-hpr2",hprT)}catch{}m.setPixelRatio(HPR());}}});
     let b=0;m.on("move",()=>{b||=setTimeout(()=>{b=0;kip==="kesfet"?kesfetCiz():diz();},160);});m.on("moveend",()=>kip==="kesfet"?kesfetCiz():diz());m.on("click",()=>{pop?.remove();SAYFA.boy("alt");});
     const kis=()=>k.querySelectorAll(".maplibregl-compact-show").forEach(x=>{x.classList.remove("maplibregl-compact-show");x.removeAttribute("open");});m.once("idle",kis);m.on("style.load",()=>setTimeout(kis,50));setTimeout(kis,900);m.on("dragstart",()=>{elle=true;SAYFA.boy("alt");});m.on("wheel",()=>{elle=true;SAYFA.boy("alt");});new ResizeObserver(()=>m.resize()).observe($(".bym"));
     M.stil().then(s=>{zemin=true;m.setStyle({...s,projection:{type:"mercator"}},{diff:false});}).catch(()=>{k.classList.add("yalin");});}
