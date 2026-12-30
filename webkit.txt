@@ -1,0 +1,39 @@
+  konsol tel-safari Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol tel-safari Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol tel-safari Failed to load resource: the server responded with a status of 404 (Not Found)
+YANLIŞ tel-safari TimeoutError: page.click: Timeout 9000ms exceeded.
+Call log:
+  - waiting for locator('#basla')
+    - locator resolved to <button id="basla" type="button">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying
+  konsol tel-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol tel-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol tel-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+tamam tel-uygulama açılış bitti 
+tamam tel-uygulama harita 
+tamam tel-uygulama taşma yok 
+tamam tel-uygulama panel sayfa altına oturuyor 
+tamam tel-uygulama hesap 
+  sw tel-uygulama [ true, 1 ]
+  konsol kucuk-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol kucuk-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol kucuk-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+tamam kucuk-uygulama açılış bitti 
+tamam kucuk-uygulama harita 
+tamam kucuk-uygulama taşma yok 
+tamam kucuk-uygulama panel sayfa altına oturuyor 
+tamam kucuk-uygulama hesap 
+  sw kucuk-uygulama [ true, 1 ]
+  konsol ipad-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol ipad-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+  konsol ipad-uygulama Failed to load resource: the server responded with a status of 404 (Not Found)
+tamam ipad-uygulama açılış bitti 
+tamam ipad-uygulama harita 
+tamam ipad-uygulama taşma yok 
+tamam ipad-uygulama panel sayfa altına oturuyor 
+tamam ipad-uygulama hesap 
+  sw ipad-uygulama [ true, 1 ]
+sayfa hataları 0

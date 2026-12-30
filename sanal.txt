@@ -1,0 +1,310 @@
+++ xcrun simctl list devices available
+++ grep -E 'iPhone 1[5-9]'
+++ grep -v Max
+++ tail -1
+++ grep -oE '[0-9A-F-]{36}'
++ ID=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
++ xcrun simctl boot 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
++ xcrun simctl bootstatus 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -b
++ tail -2
+	Finished
+
++ sleep 5
++ brew install xcodegen
++ cd test/ui
++ xcodegen generate
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/test/ui/Dene.xcodeproj
++ xcodebuild build-for-testing -project Dene.xcodeproj -scheme Bos -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/dd
++ tail -5
+    cd /Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/test/ui
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/BosUI-Runner.app/PlugIns/BosUI.xctest
+
+** TEST BUILD SUCCEEDED **
+
++ xcrun simctl openurl 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE https://akefer07.github.io/rota-gezi-rehberi/harita/
++ sleep 25
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/safari-1.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D0822D96-F703-4583-BECB-D2905042B661 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/g/safari-1.png
++ A=5372
++ cd test/ui
+++ seq -w 60
++ perl -e 'alarm 420; exec @ARGV' xcodebuild test-without-building -project Dene.xcodeproj -scheme Bos -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/dd
++ grep -E 'ROTA|error|passed|failed'
++ cut -c1-9000
++ head -150
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-01.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-02.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-03.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-04.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-05.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-06.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-07.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-08.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-09.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-10.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-11.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-12.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-13.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-14.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-15.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-16.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-17.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-18.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-19.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-20.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-21.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-22.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-23.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-24.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-25.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-26.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-27.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-28.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-29.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-30.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-31.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-32.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-33.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-34.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-35.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-36.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-37.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-38.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-39.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-40.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-41.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-42.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-43.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-44.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-45.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-46.png
++ sleep 3
++ for i in '$(seq -w 60)'
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/k-47.png
++ sleep 3
+ROTA dokunuldu ["MoreMenuButton", "More", "Page Menu", "PageFormatMenuButton"] (320.0, 792.0, 48.0, 48.0)
+ROTA yok ["ShareButton", "Share"]
+ROTA agac Attributes: Application, 0x113c02800, pid: 4915, label: 'Safari'
+                                            Other, 0x1139c4500, {{0.0, 62.0}, {402.0, 714.0}}, label: 'ROTA harita', Focused
+                                                Link, 0x1139c4b40, {{14.0, 69.0}, {105.0, 44.0}}, label: 'ROTA, ana sayfa', Focused
+                                                    StaticText, 0x1139c5900, {{86.0, 395.0}, {137.0, 21.0}}, label: 'ROTA telefonunda', value: ROTA telefonunda, Focused
+ROTA dokunuldu ["View More", "More"] (320.0, 792.0, 48.0, 48.0)
+ROTA yok ["Add to Home Screen"]
+ROTA agac Attributes: Application, 0x113b092c0, pid: 4915, label: 'Safari'
+                                            Other, 0x113b0b480, {{0.0, 62.0}, {402.0, 714.0}}, label: 'ROTA harita', Focused
+                                                Link, 0x113b0b700, {{14.0, 69.0}, {105.0, 44.0}}, label: 'ROTA, ana sayfa', Focused
+                                                    StaticText, 0x113c12300, {{86.0, -324.0}, {137.0, 21.0}}, label: 'ROTA telefonunda', value: ROTA telefonunda, Focused
+ROTA yok ["Add"]
+ROTA agac Attributes: Application, 0x113bf35c0, pid: 4915, label: 'Safari'
+                                            Other, 0x1146857c0, {{0.0, 62.0}, {402.0, 714.0}}, label: 'ROTA harita', Focused
+                                                Link, 0x114685a40, {{14.0, 69.0}, {105.0, 44.0}}, label: 'ROTA, ana sayfa', Focused
+                                                    StaticText, 0x114687e80, {{86.0, -324.0}, {137.0, 21.0}}, label: 'ROTA telefonunda', value: ROTA telefonunda, Focused
+/Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/test/ui/UI.swift:13: error: -[BosUI.UI testEkle] : Failed to press Home button: Timed out while synthesizing device event.
+Test Case '-[BosUI.UI testEkle]' failed (177.083 seconds).
+Test Suite 'UI' failed at 2026-12-30 17:48:25.461.
+Test Suite 'BosUI.xctest' failed at 2026-12-30 17:48:25.466.
+Test Suite 'All tests' failed at 2026-12-30 17:48:25.466.
++ kill 5372
++ xcrun simctl io 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE screenshot g/son.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D0822D96-F703-4583-BECB-D2905042B661 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/rota-gezi-rehberi/rota-gezi-rehberi/g/son.png
+test/sanal.sh: line 8:  5372 Terminated: 15          ( for i in $(seq -w 60);
+do
+    xcrun simctl io "$ID" screenshot g/k-$i.png > /dev/null 2>&1; sleep 3;
+done )
++ cd g
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-01.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-02.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-03.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-04.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-05.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-06.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-07.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-08.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-09.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-10.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-11.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-12.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-13.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-14.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-15.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-16.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-17.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-18.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-19.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-20.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-21.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-22.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-23.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-24.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-25.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-26.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-27.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-28.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-29.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-30.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-31.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-32.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-33.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-34.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-35.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-36.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-37.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-38.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-39.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-40.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-41.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-42.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-43.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-44.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-45.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-46.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 k-47.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 son.png
++ for f in 'k-*.png' son.png safari-1.png
++ sips -Z 900 safari-1.png
