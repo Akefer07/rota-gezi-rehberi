@@ -1,6 +1,6 @@
 /* ROTA uygulaması: çevrimdışı çalışma ve kendiliğinden güncelleme.
    Her yayında SURUM değişir; telefon yeni dosyayı görünce siteyi arka planda indirir, sayfa kendini yeniler. */
-const SURUM="37-1990d2bd",KABUK="rota-kabuk-"+SURUM,KALICI={foto:["rota-foto",350],harita:["rota-harita",900],yol:["rota-yol",150],ek:["rota-ek",40]};
+const SURUM="38-99b1e686",KABUK="rota-kabuk-"+SURUM,KALICI={foto:["rota-foto",350],harita:["rota-harita",900],yol:["rota-yol",150],ek:["rota-ek",40]};
 const EV=new URL("./",self.location).href,YAKIN=["manifest.json","simge/simge-192.png","simge/simge-512.png","simge/elma-180.png"],UZAK=["https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js","https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{const k=await caches.open(KABUK),r=await fetch(EV,{cache:"reload"});if(!r.ok)throw Error("sayfa gelmedi");
   /* dağıtım sırasında eski sayfa gelirse kurulum iptal olur, bir sonraki açılışta yeniden denenir */
