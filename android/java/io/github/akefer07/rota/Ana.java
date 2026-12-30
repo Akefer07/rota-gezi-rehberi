@@ -41,7 +41,7 @@ public class Ana extends Activity {
   static final String KOK = "https://akefer07.github.io/rota-gezi-rehberi/", ADRES = KOK + "harita/?app=1";
   static final int ZEMIN = 0xFF0E3A63;
   FrameLayout cerceve; WebView web; View perde; View hataK;
-  volatile String kesim = "0,0,0,0"; boolean yuklendi = false, hatali = false;
+  volatile String kesim = "0,0,0,0"; boolean yuklendi = false, hatali = false, acikTema = false;
   GeolocationPermissions.Callback konumCevap; String konumKok; ValueCallback<Uri[]> dosyaCevap;
 
   @Override protected void onCreate(Bundle b) {
@@ -62,13 +62,15 @@ public class Ana extends Activity {
   static FrameLayout.LayoutParams dolu() { return new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT); }
   void ac() { if (!yuklendi) { yuklendi = true; web.loadUrl(ADRES); } }
 
-  /** Durum ve gezinme çubukları gizli; kenardan çekince kısa süre görünür. */
+  /** Durum çubuğu gizli, gezinme çubuğu saydam: sayfa ikisinin de altına uzanır. Gezinme de gizlenirse Android uyarı kutusu çıkarır ve geri hareketi iki kez gerekir. */
   void tamEkran() {
     if (Build.VERSION.SDK_INT >= 30) {
       getWindow().setDecorFitsSystemWindows(false);
       WindowInsetsController c = getWindow().getDecorView().getWindowInsetsController();
-      if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(WindowInsets.Type.systemBars()); }
-    } else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+      if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(WindowInsets.Type.statusBars()); }
+      getWindow().setNavigationBarContrastEnforced(false);
+      if (c != null) c.setSystemBarsAppearance(acikTema ? WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+    } else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | (acikTema ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0) | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
   }
   @Override public void onWindowFocusChanged(boolean o) { super.onWindowFocusChanged(o); if (o) tamEkran(); }
 
@@ -76,9 +78,12 @@ public class Ana extends Activity {
   void olc(WindowInsets i) {
     float d = getResources().getDisplayMetrics().density; DisplayCutout k = i.getDisplayCutout();
     int u = 0, s = 0, a = 0, l = 0; if (k != null) { u = k.getSafeInsetTop(); s = k.getSafeInsetRight(); a = k.getSafeInsetBottom(); l = k.getSafeInsetLeft(); }
-    kesim = Math.round(u / d) + "," + Math.round(s / d) + "," + Math.round(a / d) + "," + Math.round(l / d);
     int kl = 0;
-    if (Build.VERSION.SDK_INT >= 30) { Insets m = i.getInsets(WindowInsets.Type.ime()); kl = m.bottom; } else if (i.getSystemWindowInsetBottom() > 150 * d) kl = i.getSystemWindowInsetBottom();
+    if (Build.VERSION.SDK_INT >= 30) { Insets m = i.getInsets(WindowInsets.Type.ime()), g = i.getInsets(WindowInsets.Type.navigationBars()); kl = m.bottom; s = Math.max(s, g.right); a = Math.max(a, g.bottom); l = Math.max(l, g.left); }
+    else if (i.getSystemWindowInsetBottom() > 150 * d) kl = i.getSystemWindowInsetBottom();
+    else { a = Math.max(a, i.getSystemWindowInsetBottom()); s = Math.max(s, i.getSystemWindowInsetRight()); l = Math.max(l, i.getSystemWindowInsetLeft()); }
+    if (kl > 0) a = 0;
+    kesim = Math.round(u / d) + "," + Math.round(s / d) + "," + Math.round(a / d) + "," + Math.round(l / d);
     cerceve.setPadding(0, 0, 0, kl);
     if (web != null) web.evaluateJavascript("window.ROTA_KESIM&&ROTA_KESIM('" + kesim + "')", null);
   }
@@ -137,6 +142,7 @@ public class Ana extends Activity {
 
   /** Sayfanın kullanabildiği telefon işleri. WebView yalnız kendi sitemizi açar, başka adresler dışarıda açılır. */
   class Kopru {
+    @JavascriptInterface public void tema(boolean acik) { runOnUiThread(() -> { acikTema = acik; tamEkran(); }); }
     @JavascriptInterface public String kesim() { return kesim; }
     @JavascriptInterface public void yazdir(String ad) { runOnUiThread(() -> { PrintManager p = (PrintManager) getSystemService(PRINT_SERVICE); p.print("ROTA", web.createPrintDocumentAdapter("ROTA"), new PrintAttributes.Builder().build()); }); }
     @JavascriptInterface public void paylas(String metin) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, metin), "Paylaş"))); }

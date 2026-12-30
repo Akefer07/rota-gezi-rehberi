@@ -13,6 +13,6 @@ adb shell screenrecord --time-limit 25 --bit-rate 6000000 /sdcard/v.mp4 & sleep 
 timeout 60 adb shell am start -W -n io.github.akefer07.rota/.Ana; sleep 22; adb exec-out screencap -p > g/1-acildi.png; wait; adb pull /sdcard/v.mp4 g/v.mp4
 adb shell input tap 540 1500; sleep 3; adb exec-out screencap -p > g/2-dokundu.png
 adb shell input swipe 540 1700 540 700 300; sleep 3; adb exec-out screencap -p > g/3-kaydi.png
-adb shell input keyevent BACK; sleep 2; adb exec-out screencap -p > g/4-geri.png; adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 3; adb exec-out screencap -p > g/5-geri3.png; adb shell dumpsys activity activities | grep -m2 -i topResumed
-adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop io.github.akefer07.rota; sleep 2; timeout 60 adb shell am start -W -n io.github.akefer07.rota/.Ana; sleep 15; adb exec-out screencap -p > g/6-internetsiz.png
+adb shell input keyevent BACK; sleep 2; adb exec-out screencap -p > g/4-geri.png; adb shell input tap 675 2200; sleep 4; adb exec-out screencap -p > g/4b-kesfet.png; for k in 1 2 3 4; do adb shell input keyevent BACK; sleep 1.5; done; sleep 2; adb exec-out screencap -p > g/5-geri3.png; adb shell dumpsys activity activities | grep -m2 -i topResumed
+adb shell am start -W -n io.github.akefer07.rota/.Ana; sleep 3; adb shell input tap 960 170; sleep 4; adb exec-out screencap -p > g/5b-gece.png; adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop io.github.akefer07.rota; sleep 2; timeout 60 adb shell am start -W -n io.github.akefer07.rota/.Ana; sleep 15; adb exec-out screencap -p > g/6-internetsiz.png
 adb logcat -d | grep -iE "chromium.*CONSOLE|AndroidRuntime|FATAL" | tail -40; adb emu kill; exit 0
