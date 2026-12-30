@@ -1,0 +1,1 @@
+# rota-gezi-rehberi
