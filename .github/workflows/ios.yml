@@ -1,19 +1,20 @@
 name: iPhone denemesi
 on:
   push:
-    branches: [main]
-    paths: ["test/**", ".github/workflows/ios.yml"]
+    branches: [iosaday]
 permissions:
   contents: write
 jobs:
   webkit:
-    runs-on: macos-latest
-    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Dene
         run: |
-          mkdir -p g; koy() { rm -rf /tmp/p; cp -r g /tmp/p; (cd /tmp/p && git init -q -b iosdeneme && git add -A && git -c user.name=d -c user.email=d@users.noreply.github.com commit -qm "ios ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iosdeneme); }
-          (mkdir -p /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i playwright >/dev/null 2>&1 && npx playwright install webkit >/dev/null 2>&1)
-          bash test/sanal.sh > g/sanal.txt 2>&1 || true; koy
-          NODE_PATH=/tmp/w/node_modules node test/ios.js "$PWD/g" > g/webkit.txt 2>&1 || true; echo bitti > g/bitti.txt; koy
+          mkdir -p g; bash test/sanal.sh > g/sanal.txt 2>&1 || true; echo "${{ github.sha }}" > g/bitti.txt
+          rm -rf /tmp/p; cp -r g /tmp/p; cd /tmp/p; git init -q -b x; git add -A; git -c user.name=d -c user.email=d@users.noreply.github.com commit -qm "${{ github.sha }}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:ios-${{ matrix.os }}
