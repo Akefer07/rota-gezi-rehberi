@@ -38,8 +38,6 @@ jobs:
       - name: Kur ve görüntü al
         continue-on-error: true
         run: |
-          mkdir -p g; bash android/dene.sh > g/gunluk.txt 2>&1
-      - name: Görüntüleri koy
-        if: always()
-        run: |
-          cd g && git init -q -b deneme && git add -A && git -c user.name=derleyici -c user.email=derleyici@users.noreply.github.com commit -qm "deneme ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme
+          mkdir -p g; koy() { rm -rf /tmp/p; cp -r g /tmp/p; (cd /tmp/p && git init -q -b deneme && git add -A && git -c user.name=d -c user.email=d@users.noreply.github.com commit -qm "deneme ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme); }
+          (while sleep 60; do koy; done) & A=$!
+          timeout 1000 bash android/dene.sh > g/gunluk.txt 2>&1 || true; kill $A; echo bitti > g/bitti.txt; koy
