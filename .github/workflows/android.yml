@@ -24,3 +24,22 @@ jobs:
           echo "${{ steps.derle.outcome }} ${{ github.sha }}" > sonuc/durum.txt
           cd sonuc && git init -q -b derleme && git add -A && git -c user.name=derleyici -c user.email=derleyici@users.noreply.github.com commit -qm "derleme ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" derleme
+  dene:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: derleme, path: derleme }
+      - name: Sanal telefonu aç
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Kur ve görüntü al
+        continue-on-error: true
+        run: |
+          mkdir -p g; bash android/dene.sh > g/gunluk.txt 2>&1
+      - name: Görüntüleri koy
+        if: always()
+        run: |
+          cd g && git init -q -b deneme && git add -A && git -c user.name=derleyici -c user.email=derleyici@users.noreply.github.com commit -qm "deneme ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme
